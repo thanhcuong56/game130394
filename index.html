@@ -213,6 +213,12 @@
                     class="btn-kid bg-emerald-400 hover:bg-emerald-500 text-white font-extrabold p-2 sm:px-3.5 sm:py-2.5 rounded-2xl text-lg sm:text-xl border-2 border-emerald-600">
                     🔊
                 </button>
+
+                <button id="btn-reset-storage" onclick="openResetStorageModal()" title="Reset dữ liệu lưu trong Storage"
+                    class="btn-kid bg-rose-500 hover:bg-rose-600 text-white font-extrabold px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl text-xs sm:text-sm flex items-center gap-1 border-2 border-rose-700">
+                    <span class="text-base sm:text-lg">🗑️</span>
+                    <span class="hidden md:inline">Reset</span>
+                </button>
             </div>
         </div>
     </header>
@@ -444,6 +450,31 @@
         </div>
     </div>
 
+    <!-- ========================================================================
+         MODAL 4: XÁC NHẬN RESET STORAGE
+    ======================================================================== -->
+    <div id="modal-reset-storage" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-4 border-rose-400 max-w-md w-full p-6 text-center shadow-2xl">
+            <div class="text-5xl mb-2">🗑️</div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-rose-700 mb-2">
+                Reset Storage?
+            </h3>
+            <p class="text-sm sm:text-base font-bold text-slate-600 mb-5">
+                Xóa toàn bộ số sao ⭐ và bộ sưu tập sticker đã lưu trong trình duyệt?
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="closeResetStorageModal()"
+                    class="btn-kid bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold py-3 px-4 rounded-2xl border-2 border-slate-400">
+                    Hủy
+                </button>
+                <button onclick="resetGameStorage()"
+                    class="btn-kid bg-rose-500 hover:bg-rose-600 text-white font-extrabold py-3 px-4 rounded-2xl border-2 border-rose-700">
+                    Xóa Ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const STORAGE_KEY = 'kids_math_game_4y_v1';
         const QUESTION_TIME_LIMIT = 30000;
@@ -511,12 +542,13 @@
             unlockedStickers: [],
             soundEnabled: true,
             autoReadEnabled: true,
-            currentMode: null, // 'COUNTING' | 'ADDITION' | 'COMPARE' | 'MULTIPLICATION'
+            currentMode: null,
             currentQuestion: null,
             countedItems: new Set(),
             isTransitioning: false,
             questionTimerId: null,
-            questionDeadline: 0
+            questionDeadline: 0,
+            pausedRemainingMs: null
         };
 
         // ====================================================================
@@ -529,8 +561,38 @@
             }
         }
 
+        function pauseQuestionTimer() {
+            if (gameState.questionTimerId) {
+                gameState.pausedRemainingMs = Math.max(0, gameState.questionDeadline - performance.now());
+                stopQuestionTimer();
+            }
+        }
+
+        function resumeQuestionTimer() {
+            if (gameState.pausedRemainingMs !== null && !gameState.isTransitioning && gameState.currentMode) {
+                const rem = gameState.pausedRemainingMs;
+                gameState.pausedRemainingMs = null;
+                gameState.questionDeadline = performance.now() + rem;
+                updateTimerUI(rem);
+
+                gameState.questionTimerId = setInterval(() => {
+                    if (gameState.isTransitioning) {
+                        stopQuestionTimer();
+                        return;
+                    }
+                    const remainingMs = Math.max(0, gameState.questionDeadline - performance.now());
+                    updateTimerUI(remainingMs);
+                    if (remainingMs <= 0) {
+                        stopQuestionTimer();
+                        handleTimeUp();
+                    }
+                }, 100);
+            }
+        }
+
         function startQuestionTimer() {
             stopQuestionTimer();
+            gameState.pausedRemainingMs = null;
             gameState.questionDeadline = performance.now() + QUESTION_TIME_LIMIT;
             updateTimerUI(QUESTION_TIME_LIMIT);
 
@@ -864,7 +926,7 @@
         }
 
         // ====================================================================
-        // LƯU TRỮ TIẾN TRÌNH, THƯỞNG STICKER & TRỪ 1 STICKER KHI SAI
+        // LƯU TRỮ TIẾN TRÌNH, RESET STORAGE, STICKER
         // ====================================================================
         function loadGameState() {
             try {
@@ -890,6 +952,40 @@
                     autoReadEnabled: gameState.autoReadEnabled
                 }));
             } catch (e) {}
+        }
+
+        function openResetStorageModal() {
+            getAudioContext();
+            pauseQuestionTimer();
+            document.getElementById('modal-reset-storage').classList.remove('hidden');
+        }
+
+        function closeResetStorageModal() {
+            document.getElementById('modal-reset-storage').classList.add('hidden');
+            resumeQuestionTimer();
+        }
+
+        function resetGameStorage() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+
+            gameState.totalStars = 0;
+            gameState.unlockedStickers = [];
+            saveGameState();
+            updateHeaderUI();
+
+            if (!document.getElementById('modal-stickers').classList.contains('hidden')) {
+                openStickerBook();
+            }
+
+            document.getElementById('modal-reset-storage').classList.add('hidden');
+            playTone(420, 0.14, 'triangle', 0, 0.16);
+            speakVietnamese('Đã reset dữ liệu lưu trữ');
+
+            if (gameState.currentMode && !gameState.isTransitioning) {
+                resumeQuestionTimer();
+            }
         }
 
         function updateHeaderUI() {
@@ -1023,6 +1119,7 @@
         // ====================================================================
         function showMenuScreen() {
             stopQuestionTimer();
+            gameState.pausedRemainingMs = null;
             getAudioContext();
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();

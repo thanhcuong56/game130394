@@ -224,15 +224,15 @@
     </header>
 
     <!-- ========================================================================
-         MÀN HÌNH 1: MENU CHỌN 4 CHẾ ĐỘ CHƠI
+         MÀN HÌNH 1: MENU CHỌN 5 CHẾ ĐỘ CHƠI
     ======================================================================== -->
-    <main id="screen-menu" class="relative z-10 flex-1 w-full max-w-5xl mx-auto flex flex-col items-center justify-center py-2">
+    <main id="screen-menu" class="relative z-10 flex-1 w-full max-w-6xl mx-auto flex flex-col items-center justify-center py-2">
         <div class="bg-white/95 rounded-3xl border-4 border-sky-300 shadow-xl p-5 sm:p-7 max-w-3xl w-full text-center mb-5">
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 mascot-idle" id="menu-mascot"></div>
                 <div class="text-center sm:text-left">
                     <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full mb-1.5 border border-amber-300">
-                        ✨ 30 giây mỗi câu • Có Phép Nhân Lớp 3 ✨
+                        ✨ 30 giây mỗi câu • Nhân &amp; Chia Lớp 3 ✨
                     </span>
                     <h1 class="text-2xl sm:text-4xl font-extrabold text-sky-700 tracking-tight leading-tight">
                         Bé Học Toán Vui Nhộn
@@ -244,68 +244,84 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 w-full max-w-5xl">
-            <button onclick="startGameMode('COUNTING')"
-                class="btn-kid bg-gradient-to-b from-amber-300 to-amber-400 border-4 border-amber-500 rounded-3xl p-5 text-center flex flex-col items-center justify-between">
-                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-4xl shadow-inner border-4 border-amber-200 mb-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4 w-full">
+            <button onclick="startMode('COUNTING')"
+                class="btn-kid bg-gradient-to-b from-amber-300 to-amber-400 border-4 border-amber-500 rounded-3xl p-4 text-center flex flex-col items-center justify-between">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border-4 border-amber-200 mb-2.5">
                     🍎
                 </div>
                 <div>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-amber-950">1. Tập Đếm Vui Nhộn</h2>
-                    <p class="text-amber-900 font-bold text-xs sm:text-sm mt-1">
-                        Chạm đếm 1, 2, 3... các món đồ dễ thương từ 1 đến 10
+                    <h2 class="text-base sm:text-lg font-extrabold text-amber-950">1. Tập Đếm</h2>
+                    <p class="text-amber-900 font-bold text-xs mt-1">
+                        Đếm các món đồ từ 1 đến 10
                     </p>
                 </div>
-                <span class="mt-4 inline-block bg-white text-amber-700 font-extrabold px-4 py-2 rounded-2xl text-sm shadow-xs">
-                    Chơi Ngay ▶
+                <span class="mt-3 inline-block bg-white text-amber-700 font-extrabold px-4 py-1.5 rounded-2xl text-xs sm:text-sm shadow-xs">
+                    Chơi ▶
                 </span>
             </button>
 
-            <button onclick="startGameMode('ADDITION')"
-                class="btn-kid bg-gradient-to-b from-emerald-300 to-emerald-400 border-4 border-emerald-500 rounded-3xl p-5 text-center flex flex-col items-center justify-between">
-                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border-4 border-emerald-200 mb-3">
+            <button onclick="startMode('ADDITION')"
+                class="btn-kid bg-gradient-to-b from-emerald-300 to-emerald-400 border-4 border-emerald-500 rounded-3xl p-4 text-center flex flex-col items-center justify-between">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-2xl shadow-inner border-4 border-emerald-200 mb-2.5">
                     🍓➕🍓
                 </div>
                 <div>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950">2. Cộng Vui Vẻ</h2>
-                    <p class="text-emerald-900 font-bold text-xs sm:text-sm mt-1">
-                        Gộp 2 nhóm đồ vật lại với nhau xem có tất cả bao nhiêu nhé!
+                    <h2 class="text-base sm:text-lg font-extrabold text-emerald-950">2. Cộng Vui Vẻ</h2>
+                    <p class="text-emerald-900 font-bold text-xs mt-1">
+                        Gộp 2 nhóm đồ vật phạm vi 10
                     </p>
                 </div>
-                <span class="mt-4 inline-block bg-white text-emerald-700 font-extrabold px-4 py-2 rounded-2xl text-sm shadow-xs">
-                    Chơi Ngay ▶
+                <span class="mt-3 inline-block bg-white text-emerald-700 font-extrabold px-4 py-1.5 rounded-2xl text-xs sm:text-sm shadow-xs">
+                    Chơi ▶
                 </span>
             </button>
 
-            <button onclick="startGameMode('COMPARE')"
-                class="btn-kid bg-gradient-to-b from-pink-300 to-rose-400 border-4 border-rose-500 rounded-3xl p-5 text-center flex flex-col items-center justify-between">
-                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-4xl shadow-inner border-4 border-pink-200 mb-3">
+            <button onclick="startMode('COMPARE')"
+                class="btn-kid bg-gradient-to-b from-pink-300 to-rose-400 border-4 border-rose-500 rounded-3xl p-4 text-center flex flex-col items-center justify-between">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border-4 border-pink-200 mb-2.5">
                     ⚖️
                 </div>
                 <div>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-rose-950">3. Nhiều Hơn / Ít Hơn</h2>
-                    <p class="text-rose-900 font-bold text-xs sm:text-sm mt-1">
-                        Quan sát 2 giỏ đồ chơi và tìm xem bên nào nhiều hơn hay ít hơn!
+                    <h2 class="text-base sm:text-lg font-extrabold text-rose-950">3. Nhiều / Ít Hơn</h2>
+                    <p class="text-rose-900 font-bold text-xs mt-1">
+                        So sánh 2 giỏ đồ chơi
                     </p>
                 </div>
-                <span class="mt-4 inline-block bg-white text-rose-700 font-extrabold px-4 py-2 rounded-2xl text-sm shadow-xs">
-                    Chơi Ngay ▶
+                <span class="mt-3 inline-block bg-white text-rose-700 font-extrabold px-4 py-1.5 rounded-2xl text-xs sm:text-sm shadow-xs">
+                    Chơi ▶
                 </span>
             </button>
 
-            <button onclick="startGameMode('MULTIPLICATION')"
-                class="btn-kid bg-gradient-to-b from-violet-300 to-indigo-400 border-4 border-indigo-600 rounded-3xl p-5 text-center flex flex-col items-center justify-between">
-                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-4xl shadow-inner border-4 border-indigo-200 mb-3">
+            <button onclick="startMode('MULTIPLICATION')"
+                class="btn-kid bg-gradient-to-b from-violet-300 to-indigo-400 border-4 border-indigo-600 rounded-3xl p-4 text-center flex flex-col items-center justify-between">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border-4 border-indigo-200 mb-2.5">
                     ✖️
                 </div>
                 <div>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950">4. Phép Nhân Lớp 3</h2>
-                    <p class="text-indigo-900 font-bold text-xs sm:text-sm mt-1">
-                        Luyện bảng nhân lớp 3 (1×1 đến 10×10) qua các nhóm đều nhau!
+                    <h2 class="text-base sm:text-lg font-extrabold text-indigo-950">4. Nhân Lớp 3</h2>
+                    <p class="text-indigo-900 font-bold text-xs mt-1">
+                        Bảng nhân lớp 3 (1×1 - 10×10)
                     </p>
                 </div>
-                <span class="mt-4 inline-block bg-white text-indigo-700 font-extrabold px-4 py-2 rounded-2xl text-sm shadow-xs">
-                    Chơi Ngay ▶
+                <span class="mt-3 inline-block bg-white text-indigo-700 font-extrabold px-4 py-1.5 rounded-2xl text-xs sm:text-sm shadow-xs">
+                    Chơi ▶
+                </span>
+            </button>
+
+            <button onclick="startMode('DIVISION')"
+                class="btn-kid bg-gradient-to-b from-teal-300 to-cyan-500 border-4 border-teal-700 rounded-3xl p-4 text-center flex flex-col items-center justify-between sm:col-span-2 lg:col-span-1">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border-4 border-teal-200 mb-2.5">
+                    ➗
+                </div>
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-teal-950">5. Chia Lớp 3</h2>
+                    <p class="text-teal-950 font-bold text-xs mt-1">
+                        Chia đều nhóm &amp; bảng chia lớp 3
+                    </p>
+                </div>
+                <span class="mt-3 inline-block bg-white text-teal-800 font-extrabold px-4 py-1.5 rounded-2xl text-xs sm:text-sm shadow-xs">
+                    Chơi ▶
                 </span>
             </button>
         </div>
@@ -542,7 +558,7 @@
             unlockedStickers: [],
             soundEnabled: true,
             autoReadEnabled: true,
-            currentMode: null,
+            currentMode: null, // 'COUNTING' | 'ADDITION' | 'COMPARE' | 'MULTIPLICATION' | 'DIVISION'
             currentQuestion: null,
             countedItems: new Set(),
             isTransitioning: false,
@@ -1131,7 +1147,7 @@
             document.getElementById('screen-menu').classList.remove('hidden');
         }
 
-        function startGameMode(mode) {
+        function startMode(mode) {
             getAudioContext();
             gameState.currentMode = mode;
             gameState.isTransitioning = false;
@@ -1139,6 +1155,11 @@
             document.getElementById('screen-play').classList.remove('hidden');
             setMascotMood('happy');
             loadNextQuestion();
+        }
+
+        // Alias giữ tương thích nếu gọi startGameMode(...)
+        function startGameMode(mode) {
+            startMode(mode);
         }
 
         function skipToNextQuestion() {
@@ -1163,6 +1184,8 @@
                 setupCompareQuestion();
             } else if (gameState.currentMode === 'MULTIPLICATION') {
                 setupMultiplicationQuestion();
+            } else if (gameState.currentMode === 'DIVISION') {
+                setupDivisionQuestion();
             }
 
             startQuestionTimer();
@@ -1533,6 +1556,84 @@
             }
 
             renderNumberChoiceButtons(choices, product);
+            autoSpeakNewQuestion(voicePrompt);
+        }
+
+        // ====================================================================
+        // CHẾ ĐỘ 5: PHÉP CHIA LỚP 3 (BẢNG CHIA 2 - 9, THƯƠNG 1 - 10)
+        // ====================================================================
+        function setupDivisionQuestion() {
+            const theme = pickRandomTheme();
+            const divisor = randomInt(2, 9);
+            const quotient = randomInt(1, 10);
+            const dividend = divisor * quotient;
+
+            const choices = generateNumberChoices(quotient, 1, 10);
+            const voicePrompt = `${readNumberVietnamese(dividend)} chia ${readNumberVietnamese(divisor)} bằng mấy nhỉ?`;
+
+            gameState.currentQuestion = {
+                type: 'DIVISION',
+                theme,
+                dividend,
+                divisor,
+                answer: quotient,
+                choices,
+                voicePrompt
+            };
+
+            document.getElementById('mode-badge').textContent = '5. Phép Chia Lớp 3 • Bảng Chia 2 - 9';
+            document.getElementById('mode-badge').className = 'text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-200 text-teal-950';
+            document.getElementById('question-text').textContent = `${dividend} : ${divisor} = ?`;
+            document.getElementById('helper-hint-text').textContent = `👆 Chia đều ${dividend} ${theme.plural} thành ${divisor} nhóm (Sai bị trừ 1 Sticker!)`;
+
+            const stage = document.getElementById('stage-area');
+            const showVisualGroups = divisor <= 6 && quotient <= 6;
+
+            if (showVisualGroups) {
+                let groupsHtml = '';
+                let runningIdx = 0;
+                for (let g = 0; g < divisor; g++) {
+                    let itemsInGroup = '';
+                    for (let k = 0; k < quotient; k++) {
+                        itemsInGroup += `
+                            <button type="button" onclick="handleTapCountItem(this, ${runningIdx++})"
+                                class="count-item bg-white rounded-xl border border-teal-200 text-2xl sm:text-3xl p-1.5 shadow-2xs">
+                                <span>${theme.emoji}</span>
+                            </button>
+                        `;
+                    }
+                    groupsHtml += `
+                        <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-2.5 flex flex-col items-center">
+                            <div class="flex flex-wrap items-center justify-center gap-1.5 max-w-[140px]">
+                                ${itemsInGroup}
+                            </div>
+                            <span class="mt-1.5 text-xs font-extrabold text-teal-800 bg-white px-2.5 py-0.5 rounded-full border border-teal-200">
+                                Nhóm ${g + 1}
+                            </span>
+                        </div>
+                    `;
+                }
+
+                stage.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-center gap-3 max-w-4xl">
+                        ${groupsHtml}
+                    </div>
+                `;
+            } else {
+                stage.innerHTML = `
+                    <div class="text-center bg-gradient-to-b from-teal-50 to-cyan-50 border-3 border-teal-200 rounded-3xl px-6 py-5 max-w-xl w-full">
+                        <div class="text-5xl sm:text-6xl mb-2">${theme.emoji}</div>
+                        <div class="text-3xl sm:text-5xl font-black text-teal-800 tracking-wide">
+                            ${dividend} : ${divisor} = ?
+                        </div>
+                        <p class="text-sm sm:text-base font-bold text-teal-700 mt-2">
+                            Có ${dividend} ${theme.plural}, chia đều cho ${divisor} nhóm thì mỗi nhóm có bao nhiêu?
+                        </p>
+                    </div>
+                `;
+            }
+
+            renderNumberChoiceButtons(choices, quotient);
             autoSpeakNewQuestion(voicePrompt);
         }
 

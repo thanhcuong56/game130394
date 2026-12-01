@@ -226,13 +226,13 @@
                 <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 mascot-idle" id="menu-mascot"></div>
                 <div class="text-center sm:text-left">
                     <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full mb-1.5 border border-amber-300">
-                        ✨ Dành cho bé yêu 4 tuổi • 5 giây mỗi câu ✨
+                        ✨ Dành cho bé yêu 4 tuổi • 30 giây mỗi câu ✨
                     </span>
                     <h1 class="text-2xl sm:text-4xl font-extrabold text-sky-700 tracking-tight leading-tight">
                         Bé Học Toán Vui Nhộn
                     </h1>
                     <p class="text-slate-600 font-bold text-sm sm:text-lg mt-1">
-                        Bé có 5 giây mỗi câu nhé! Trả lời đúng được ⭐, trả lời sai sẽ bị trừ 1 Sticker đấy!
+                        Bé có 30 giây mỗi câu nhé! Trả lời đúng được ⭐, trả lời sai sẽ bị trừ 1 Sticker đấy!
                     </p>
                 </div>
             </div>
@@ -306,7 +306,7 @@
 
                     <div id="timer-pill" class="flex items-center gap-2 bg-emerald-100 border-2 border-emerald-400 text-emerald-900 px-3 py-1 rounded-full font-black text-xs sm:text-sm transition-colors duration-200">
                         <span>⏱️</span>
-                        <span id="timer-text">5.0s</span>
+                        <span id="timer-text">30.0s</span>
                     </div>
                 </div>
 
@@ -430,7 +430,7 @@
 
     <script>
         const STORAGE_KEY = 'kids_math_game_4y_v1';
-        const QUESTION_TIME_LIMIT = 5000;
+        const QUESTION_TIME_LIMIT = 30000; // Thời gian trả lời 1 câu: 30 giây (30000ms)
 
         const ITEM_THEMES = [
             { emoji: '🍎', plural: 'quả táo' },
@@ -493,7 +493,7 @@
         };
 
         // ====================================================================
-        // ĐỒNG HỒ ĐẾM NGƯỢC 5 GIÂY CHO MỖI CÂU HỎI
+        // ĐỒNG HỒ ĐẾM NGƯỢC 30 GIÂY CHO MỖI CÂU HỎI
         // ====================================================================
         function stopQuestionTimer() {
             if (gameState.questionTimerId) {
@@ -535,10 +535,10 @@
             timerText.textContent = `${secondsLeft}s`;
             timerBar.style.width = `${pct}%`;
 
-            if (remainingMs <= 1500) {
+            if (remainingMs <= 8000) {
                 timerBar.className = 'h-full bg-rose-500 transition-all duration-100 ease-linear';
                 timerPill.className = 'flex items-center gap-2 bg-rose-100 border-2 border-rose-400 text-rose-900 px-3 py-1 rounded-full font-black text-xs sm:text-sm';
-            } else if (remainingMs <= 3000) {
+            } else if (remainingMs <= 15000) {
                 timerBar.className = 'h-full bg-amber-400 transition-all duration-100 ease-linear';
                 timerPill.className = 'flex items-center gap-2 bg-amber-100 border-2 border-amber-400 text-amber-900 px-3 py-1 rounded-full font-black text-xs sm:text-sm';
             } else {
@@ -553,8 +553,8 @@
 
             playWrongSound();
             setMascotMood('encourage');
-            document.getElementById('helper-hint-text').textContent = '⏰ Hết 5 giây rồi! Cùng chuyển sang câu tiếp theo nhé!';
-            speakVietnamese('Hết năm giây rồi! Mình qua câu mới nhé bé!');
+            document.getElementById('helper-hint-text').textContent = '⏰ Hết 30 giây rồi! Cùng chuyển sang câu tiếp theo nhé!';
+            speakVietnamese('Hết ba mươi giây rồi! Mình qua câu mới nhé bé!');
 
             setTimeout(() => {
                 gameState.isTransitioning = false;
